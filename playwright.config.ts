@@ -11,6 +11,10 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     ...devices["Desktop Chrome"],
+    // With motion reduced, the site disables smooth scrolling and its scroll animations.
+    // Otherwise focusing an element starts an animated scroll, and a position read
+    // straight afterwards (boundingBox before mouse.move) is taken mid-scroll.
+    reducedMotion: "reduce",
   },
   webServer: {
     command: "npm run start -- --port 3100",
