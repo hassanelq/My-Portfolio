@@ -87,7 +87,7 @@ export function ProjectCatalog() {
               </div>
             </div>
             <div className="project-entry-visual">
-              <ProjectMark variant={projects.indexOf(project)} />
+              <ProjectMark kind={project.mark} />
               {project.metric && (
                 <div className="project-metric">
                   <span>{project.metric.value}</span>

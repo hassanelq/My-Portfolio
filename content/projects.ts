@@ -1,9 +1,12 @@
+import type { ProjectMarkKind } from "@/components/projects/project-mark";
 export type ProjectCategory = "quant" | "ai" | "systems";
 export interface Project {
   id: string;
   title: string;
   category: ProjectCategory;
   label: string;
+  // The diagram shown with the project; pick the one that illustrates its subject.
+  mark: ProjectMarkKind;
   // YYYY, YYYY-MM or YYYY-MM-DD, using only the precision supported by the source.
   realizedAt: string;
   description: string;
@@ -25,6 +28,7 @@ export const categories: { id: "all" | ProjectCategory; label: string }[] = [
 const projectEntries: Project[] = [
   {
     id: "options-pricing",
+    mark: "payoff",
     title: "Options pricing",
     category: "quant",
     label: "DERIVATIVES / VALUATION",
@@ -42,6 +46,7 @@ const projectEntries: Project[] = [
   {
     // Preserve the original public anchor for the research/calibration project.
     id: "options-calibration",
+    mark: "smile",
     title: "Heston model calibration",
     category: "quant",
     label: "DERIVATIVES / HIGH-PERFORMANCE COMPUTING",
@@ -61,6 +66,7 @@ const projectEntries: Project[] = [
   },
   {
     id: "portfolio-optimization",
+    mark: "frontier",
     title: "Portfolio optimization & stress-testing",
     category: "quant",
     label: "RISK / ASSET ALLOCATION",
@@ -78,6 +84,7 @@ const projectEntries: Project[] = [
   },
   {
     id: "yield-curves",
+    mark: "curves",
     title: "Yield curves & interest rate swaps",
     category: "quant",
     label: "FIXED INCOME / TERM STRUCTURE",
@@ -93,6 +100,7 @@ const projectEntries: Project[] = [
   },
   {
     id: "finbert",
+    mark: "signal",
     title: "Financial sentiment with FinBERT",
     category: "ai",
     label: "NLP / MARKET DATA",
@@ -109,6 +117,7 @@ const projectEntries: Project[] = [
   },
   {
     id: "artisan-erp",
+    mark: "pipeline",
     title: "Dar-Dmana Decor workshop ERP",
     category: "systems",
     label: "CLIENT WORK / OPERATIONS",
@@ -125,6 +134,7 @@ const projectEntries: Project[] = [
   },
   {
     id: "math-platform",
+    mark: "pipeline",
     title: "STEM learning & Olympiad community",
     category: "systems",
     label: "CLIENT WORK / EDUCATION",
@@ -140,6 +150,7 @@ const projectEntries: Project[] = [
   },
   {
     id: "real-estate",
+    mark: "regression",
     title: "Agadir real estate valuation",
     category: "ai",
     label: "MACHINE LEARNING / PROPERTY",
@@ -156,6 +167,7 @@ const projectEntries: Project[] = [
   },
   {
     id: "ordinals",
+    mark: "signal",
     title: "Ordinals sales tracker & AMBcheck",
     category: "systems",
     label: "AUTOMATION / WEB3",

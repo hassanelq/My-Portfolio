@@ -108,44 +108,6 @@
   animation-delay: 2.4s;
 }
 
-.map-arc,
-.map-arc-comet {
-  fill: none;
-  stroke-linecap: round;
-}
-.map-arc {
-  stroke: #8d7e68;
-  stroke-width: 0.9;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: draw-1 1.2s var(--ease-in-out) 1.3s backwards;
-}
-/* A short bright segment travelling Casablanca → destination. */
-.map-arc-comet {
-  stroke: #e4e1d9;
-  stroke-width: 1.4;
-  stroke-dasharray: 0.07 1.07;
-  stroke-dashoffset: 0.07;
-  opacity: 0;
-  animation: comet 4.2s var(--ease-in-out) 2.5s infinite;
-}
-.map-destination {
-  fill: #a2937b;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pop 0.6s var(--ease-out) 2.3s backwards;
-}
-/* The dark halo keeps the label legible on top of the dots. */
-.map-destination-label {
-  fill: #9c9c9c;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  paint-order: stroke;
-  stroke: #101010;
-  stroke-width: 4px;
-  stroke-linejoin: round;
-  animation: fade-in 0.8s var(--ease-out) 2.5s backwards;
-}
 .map-coordinate,
 .map-caption {
   animation: fade-in 1s var(--ease-out) 0.9s backwards;
@@ -192,6 +154,109 @@
 @media (max-width: 760px) {
   .live-sparkline {
     display: none;
+  }
+}
+
+/* ---------- Live indicators ---------- */
+/* Every green status dot breathes: a ring expands from it every few seconds. */
+.status-dot {
+  position: relative;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #98ff38;
+  opacity: 0;
+  animation: status-ring 3s var(--ease-out) 1s infinite;
+}
+.experience-company .experience-status {
+  align-items: center;
+  gap: 9px;
+}
+
+/* ---------- Scroll motion ----------
+   Scroll-driven animations (Chromium, Safari 26+). Other browsers show the
+   finished state: no element is hidden before JavaScript or an observer runs. */
+@supports (animation-timeline: view()) {
+  /* Content rises as it enters the viewport. */
+  .section-heading,
+  .about-copy,
+  .featured-project,
+  .skills-grid article,
+  .experience-list article > *,
+  .credential,
+  .honors > div,
+  .community-grid article,
+  .explore-grid a,
+  .contact-section > *,
+  .project-entry > *,
+  .article-list > a,
+  .instrument {
+    animation: rise var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 75%;
+  }
+  /* Columns in the same row enter together, so offset them for a stagger. */
+  .featured-project:nth-child(3n + 2),
+  .skills-grid article:nth-child(3n + 2),
+  .explore-grid a:nth-child(3n + 2),
+  .community-grid article:nth-child(even),
+  .experience-list article > :nth-child(2),
+  .project-entry > :nth-child(2) {
+    animation-range: entry 15% entry 85%;
+  }
+  .featured-project:nth-child(3n),
+  .skills-grid article:nth-child(3n),
+  .explore-grid a:nth-child(3n),
+  .project-entry > :nth-child(3) {
+    animation-range: entry 25% entry 95%;
+  }
+
+  /* Hairlines draw from left to right. The border becomes a 1px background image
+     whose width is animated, so layout never changes. */
+  .section {
+    border-bottom-color: transparent;
+    background: linear-gradient(#292929, #292929) left bottom / 100% 1px
+      no-repeat;
+    animation: hairline var(--ease-out) both;
+    animation-timeline: view();
+    /* From the moment the section's bottom edge enters the viewport. */
+    animation-range: entry 100% entry calc(100% + 35vh);
+  }
+  .experience-list article,
+  .skills-grid,
+  .credentials-grid {
+    border-top-color: transparent;
+    background: linear-gradient(#292929, #292929) left top / 100% 1px no-repeat;
+    animation: hairline var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry calc(0% + 40vh);
+  }
+  .project-entry {
+    border-bottom-color: transparent;
+    background: linear-gradient(#292929, #292929) left bottom / 100% 1px
+      no-repeat;
+    animation: hairline var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 100% entry calc(100% + 35vh);
+  }
+
+  /* Project diagrams draw themselves: axes and lines first, then points. */
+  .project-mark {
+    view-timeline: --mark block;
+  }
+  .project-mark .mark-draw {
+    stroke-dasharray: 1;
+    animation: draw-1 var(--ease-in-out) both;
+    animation-timeline: --mark;
+    animation-range: entry 10% cover 50%;
+  }
+  .project-mark .mark-fade {
+    animation: fade-in linear both;
+    animation-timeline: --mark;
+    animation-range: entry 60% cover 55%;
   }
 }
 
@@ -263,19 +328,20 @@
     stroke-dashoffset: 80;
   }
 }
-@keyframes comet {
+@keyframes hairline {
+  from {
+    background-size: 0% 1px;
+  }
+}
+@keyframes status-ring {
   0% {
-    stroke-dashoffset: 0.07;
-    opacity: 1;
+    opacity: 0.8;
+    transform: scale(1);
   }
-  55% {
-    stroke-dashoffset: -1;
-    opacity: 1;
-  }
-  56%,
+  60%,
   100% {
-    stroke-dashoffset: -1;
     opacity: 0;
+    transform: scale(3.4);
   }
 }
 @keyframes bob {
@@ -300,16 +366,35 @@
   .map-home,
   .map-home-line,
   .map-home-label,
-  .map-arc,
-  .map-destination,
-  .map-destination-label,
   .map-coordinate,
-  .map-caption {
+  .map-caption,
+  .section-heading,
+  .about-copy,
+  .featured-project,
+  .skills-grid article,
+  .experience-list article > *,
+  .credential,
+  .honors > div,
+  .community-grid article,
+  .explore-grid a,
+  .contact-section > *,
+  .project-entry > *,
+  .article-list > a,
+  .instrument,
+  .section,
+  .experience-list article,
+  .skills-grid,
+  .credentials-grid,
+  .project-entry,
+  .project-mark .mark-draw,
+  .project-mark .mark-fade {
     animation: none !important;
   }
+  .status-dot::after {
+    display: none;
+  }
   .map-dots-lit,
-  .map-pulse,
-  .map-arc-comet {
+  .map-pulse {
     display: none;
   }
 }

@@ -118,7 +118,7 @@ export default function Home() {
                   </span>
                   <ArrowUpRight size={20} />
                 </div>
-                <ProjectMark variant={index} />
+                <ProjectMark kind={project.mark} />
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <span className="featured-stack mono">
@@ -191,7 +191,9 @@ export default function Home() {
                 <h3>{item.company}</h3>
                 <p className="mono">{item.dates}</p>
                 {item.current && (
-                  <span className="experience-status mono">CURRENT ROLE</span>
+                  <span className="experience-status mono">
+                    <span className="status-dot" /> CURRENT ROLE
+                  </span>
                 )}
               </div>
               <div>

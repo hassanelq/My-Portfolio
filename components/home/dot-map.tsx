@@ -3,7 +3,7 @@ import { DecodeText } from "@/components/home/decode-text";
 
 // A small original dot-map illustration, rendered on the server as static SVG.
 // All motion is CSS (see app/motion.css): dots arrive as a wave from Casablanca,
-// a sonar ripple repeats, and arcs trace where the work has travelled.
+// and a sonar ripple repeats.
 const land = [
   [
     [-167, 70],
@@ -109,12 +109,6 @@ const project = (lon: number, lat: number) =>
 
 const [homeX, homeY] = project(-7.5898, 33.5731);
 
-// Places the work has reached. Keep this list factual: each entry should be backed by the CV.
-const connections = [
-  // Finamaze: investment-management application deployed for Saudi Arab Bank.
-  { label: "RIYADH", lon: 46.6753, lat: 24.7136 },
-];
-
 export function DotMap() {
   const dots = [];
   for (let lon = -176; lon <= 178; lon += 3.6)
@@ -173,21 +167,6 @@ export function DotMap() {
           className="map-dots-lit"
           mask="url(#map-ripple-mask)"
         />
-        {connections.map(({ label, lon, lat }) => {
-          const [x, y] = project(lon, lat);
-          // Arc below the straight line so it never crosses the Casablanca label.
-          const d = `M${homeX} ${homeY} Q${(homeX + x) / 2} ${Math.max(homeY, y) + 95} ${x} ${y}`;
-          return (
-            <g key={label} className="map-connection">
-              <path className="map-arc" d={d} pathLength={1} />
-              <path className="map-arc-comet" d={d} pathLength={1} />
-              <circle className="map-destination" cx={x} cy={y} r="2.4" />
-              <text className="map-destination-label" x={x + 9} y={y + 4}>
-                {label}
-              </text>
-            </g>
-          );
-        })}
         <circle className="map-pulse" cx={homeX} cy={homeY} r="6" />
         <circle
           className="map-pulse map-pulse-late"
