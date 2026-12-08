@@ -1,4 +1,5 @@
 "use client";
+import { RollingText } from "@/components/ui/rolling-text";
 import { useMemo, useState } from "react";
 import {
   ArrowUpRight,
@@ -378,7 +379,9 @@ export default function Retirement() {
             <div className="retirement-outcomes" aria-live="polite">
               <div className="savings-outcome retirement-target">
                 <p>Savings needed · retire at {inputs.retireAt}</p>
-                <h2>{money(plan.target)}</h2>
+                <h2>
+                  <RollingText text={money(plan.target)} />
+                </h2>
                 <p>
                   Invested to fund {money(inputs.livingCost * 12)} a year, until
                   age {inputs.untilAge}.

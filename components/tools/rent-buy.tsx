@@ -1,4 +1,5 @@
 "use client";
+import { RollingText } from "@/components/ui/rolling-text";
 
 import { useMemo, useState } from "react";
 import {
@@ -276,9 +277,13 @@ export default function RentBuy() {
             {inputs.horizonYears === 1 ? "year" : "years"}, with these numbers
           </p>
           <h2>
-            {result.winner === "tie"
-              ? "Almost level."
-              : `${money(Math.abs(result.advantage))} ahead`}
+            <RollingText
+              text={
+                result.winner === "tie"
+                  ? "Almost level."
+                  : `${money(Math.abs(result.advantage))} ahead`
+              }
+            />
           </h2>
           <p>
             {result.winner === "tie"

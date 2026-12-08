@@ -1,4 +1,5 @@
 "use client";
+import { RollingText } from "@/components/ui/rolling-text";
 import { useId, useState } from "react";
 import katex from "katex";
 export function Instrument({
@@ -159,7 +160,9 @@ export function Metric({
   return (
     <div className="metric-block">
       <span>{label}</span>
-      <strong>{value}</strong>
+      <strong>
+        {typeof value === "string" ? <RollingText text={value} /> : value}
+      </strong>
       {note && <small>{note}</small>}
     </div>
   );
@@ -174,7 +177,9 @@ export function Readouts({
       {items.map((item) => (
         <div className="readout-row" key={item.label}>
           <span>{item.label}</span>
-          <strong>{item.value}</strong>
+          <strong>
+            <RollingText text={item.value} />
+          </strong>
         </div>
       ))}
     </div>

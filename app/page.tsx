@@ -30,6 +30,7 @@ import {
 } from "@/components/home/explore-preview";
 import { SectionHeading } from "@/components/ui/page-heading";
 import { CVSwitcher } from "@/components/ui/cv-switcher";
+import { CopyEmail, MagneticLink } from "@/components/home/contact-actions";
 import { ProjectMark } from "@/components/projects/project-mark";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 const icons: Record<string, typeof Code2> = {
@@ -328,15 +329,18 @@ export default function Home() {
               {site.email}
               <ArrowUpRight size={28} />
             </a>
-            <p>{site.availabilityDetail}</p>
+            <div className="contact-meta">
+              <p>{site.availabilityDetail}</p>
+              <CopyEmail email={site.email} />
+            </div>
           </div>
-          <a
+          <MagneticLink
             href={`mailto:${site.email}`}
             className="contact-circle"
-            aria-label="Email Hassan"
+            label="Email Hassan"
           >
             <ArrowRight size={34} strokeWidth={1} />
-          </a>
+          </MagneticLink>
         </div>
         <CVSwitcher />
       </section>

@@ -1,4 +1,5 @@
 "use client";
+import { RollingText } from "@/components/ui/rolling-text";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -230,7 +231,9 @@ export default function EmergencyFund() {
                 <h2 ref={heading} tabIndex={-1} id="emergency-result-title">
                   {result.months} <span>months</span>
                 </h2>
-                <p className="emergency-target">{money(result.target)}</p>
+                <p className="emergency-target">
+                  <RollingText text={money(result.target)} />
+                </p>
               </div>
               <div className="emergency-reasons">
                 <p>

@@ -400,6 +400,78 @@ html[data-header="shown"] .tools-sidebar {
   animation-timing-function: var(--ease-out);
 }
 
+/* ---------- Lab and Tools: values in motion ---------- */
+/* When an input changes, chart lines glide to their new shape instead of jumping.
+   `d` is a CSS property in Chromium; elsewhere the lines update instantly as before.
+   Interpolation only happens when both shapes have the same commands, which holds
+   for these fixed-resolution series; otherwise the browser swaps them directly. */
+.chart path,
+.savings-chart-svg path {
+  transition: d 0.5s var(--ease-out);
+}
+/* Each digit that changes rolls in from below (see components/ui/rolling-text.tsx). */
+.roll-digit {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  animation: roll-in 0.38s var(--ease-out);
+}
+
+/* ---------- Contact and footer ---------- */
+.contact-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 22px;
+}
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #8a8a8a;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  transition: color var(--dur-1);
+}
+.copy-email:hover {
+  color: #f3f3f3;
+}
+.copy-email[data-copied="true"] {
+  color: #98ff38;
+}
+/* The contact circle leans toward the pointer, and the arrow a little further. */
+.magnetic {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition:
+    transform 0.6s var(--ease-out),
+    background var(--dur-1),
+    color var(--dur-1);
+}
+.magnetic-inner {
+  display: grid;
+  place-items: center;
+  transform: translate(
+    calc(var(--mx, 0px) * 0.45),
+    calc(var(--my, 0px) * 0.45)
+  );
+  transition: transform 0.6s var(--ease-out);
+}
+/* On hover the arrow exits to the right and comes back in from the left. */
+.contact-circle:hover .magnetic-inner svg {
+  animation: arrow-through 0.55s var(--ease-in-out);
+}
+.local-time {
+  margin-left: 6px;
+  color: #a1a1a1;
+  font-variant-numeric: tabular-nums;
+}
+.local-time-colon {
+  animation: blink 2s steps(1) infinite;
+}
+
 /* ---------- Keyframes ---------- */
 @keyframes fade-in {
   from {
@@ -560,6 +632,27 @@ html[data-header="shown"] .tools-sidebar {
     transform: translateY(16px);
   }
 }
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(55%);
+  }
+}
+@keyframes arrow-through {
+  45% {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  46% {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
 @keyframes bob {
   0%,
   60%,
@@ -613,8 +706,15 @@ html[data-header="shown"] .tools-sidebar {
   .preview-vol,
   .preview-bar,
   .preview-walk,
-  .mark-target {
+  .mark-target,
+  .roll-digit,
+  .local-time-colon,
+  .contact-circle:hover .magnetic-inner svg {
     animation: none !important;
+  }
+  .chart path,
+  .savings-chart-svg path {
+    transition: none;
   }
   /* With motion off, one volatility stays highlighted as a static reference. */
   .preview-vol-reference {

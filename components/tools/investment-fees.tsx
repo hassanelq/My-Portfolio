@@ -1,4 +1,5 @@
 "use client";
+import { RollingText } from "@/components/ui/rolling-text";
 
 import { useMemo, useState } from "react";
 import {
@@ -549,7 +550,11 @@ export default function InvestmentFees() {
           aria-atomic="true"
         >
           <p>After {inputs.years} years, with these assumptions</p>
-          <h2>{tied ? "Almost the same" : `${money(difference)} more`}</h2>
+          <h2>
+            <RollingText
+              text={tied ? "Almost the same" : `${money(difference)} more`}
+            />
+          </h2>
           <p>
             {tied
               ? "All selected options finish within 1 DH ($0.10) of each other."

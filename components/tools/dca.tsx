@@ -1,4 +1,5 @@
 "use client";
+import { RollingText } from "@/components/ui/rolling-text";
 import { useMemo, useState } from "react";
 import {
   BookOpen,
@@ -251,7 +252,9 @@ export default function DCA() {
                 Middle past result ·{" "}
                 {main.id === "cash" ? "leaving it in the bank" : main.label}
               </p>
-              <h2>{money(main.median)}</h2>
+              <h2>
+                <RollingText text={money(main.median)} />
+              </h2>
               <p>
                 At age {inputs.targetAge}, after {inflationLabel} inflation.
               </p>

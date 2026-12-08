@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navigation, site } from "@/content/site";
+import { LocalTime } from "@/components/layout/local-time";
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -36,7 +37,7 @@ export function Footer() {
           ))}
         </nav>
         <span>
-          MA <span className="status-dot" /> Casablanca
+          MA <span className="status-dot" /> Casablanca <LocalTime />
         </span>
       </div>
     </footer>
