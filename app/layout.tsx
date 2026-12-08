@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { site } from "@/content/site";
 import "./globals.css";
+import "./motion.css";
 const aeonik = localFont({
   src: "./fonts/aeonik-regular.ttf",
   variable: "--font-aeonik",

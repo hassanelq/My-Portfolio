@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -21,6 +22,8 @@ import {
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { DotMap } from "@/components/home/dot-map";
+import { DecodeText } from "@/components/home/decode-text";
+import { LiveSparkline } from "@/components/home/live-sparkline";
 import { SectionHeading } from "@/components/ui/page-heading";
 import { CVSwitcher } from "@/components/ui/cv-switcher";
 import { ProjectMark } from "@/components/projects/project-mark";
@@ -34,31 +37,52 @@ export default function Home() {
   return (
     <div className="page-container">
       <section className="hero">
-        <div className="hero-topline">
-          <p className="eyebrow">{hero.eyebrow}</p>
+        <div
+          className="hero-topline hero-rise"
+          style={{ "--i": 0 } as CSSProperties}
+        >
+          <p className="eyebrow">
+            <DecodeText text={hero.eyebrow} duration={800} />
+          </p>
           <span className="availability">
             <span className="status-dot" /> {site.availability}
           </span>
         </div>
         <h1>
           {hero.lines.map((line, i) => (
-            <span key={line} className={i === 1 ? "muted-heading" : ""}>
-              {line}
+            <span
+              key={line}
+              className={`hero-line${i === 1 ? " muted-heading" : ""}`}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <span>{line}</span>
             </span>
           ))}
         </h1>
-        <p className="hero-description">{hero.description}</p>
-        <div className="hero-actions">
+        <p
+          className="hero-description hero-rise"
+          style={{ "--i": 3 } as CSSProperties}
+        >
+          {hero.description}
+        </p>
+        <div
+          className="hero-actions hero-rise"
+          style={{ "--i": 4 } as CSSProperties}
+        >
           <Link href="/projects" className="button button-primary">
             Explore my work <ArrowUpRight size={17} />
           </Link>
           <CVSwitcher />
         </div>
         <DotMap />
-        <div className="hero-bottom mono">
+        <div
+          className="hero-bottom mono hero-rise"
+          style={{ "--i": 7 } as CSSProperties}
+        >
           <span>MODELING UNCERTAINTY. BUILDING WITH INTENT.</span>
+          <LiveSparkline />
           <Link href="#selected-work">
-            SCROLL TO EXPLORE <span>↓</span>
+            SCROLL TO EXPLORE <span className="scroll-arrow">↓</span>
           </Link>
         </div>
       </section>
