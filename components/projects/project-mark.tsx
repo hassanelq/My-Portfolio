@@ -1,6 +1,7 @@
 // Abstract static diagrams give each project a visual identity without embedding demos.
 // Each kind illustrates the project's subject. Strokes marked `mark-draw` (pathLength 1)
-// and groups marked `mark-fade` are animated on scroll by app/motion.css.
+// and groups marked `mark-fade` are animated on scroll by app/motion.css. On hover, a
+// `mark-trace` pulse runs along each diagram's primary line.
 export type ProjectMarkKind =
   | "payoff"
   | "smile"
@@ -29,13 +30,15 @@ function Line({
   color = HIGHLIGHT,
   opacity,
   dash,
+  trace,
 }: {
   d: string;
   color?: string;
   opacity?: number;
   dash?: boolean;
+  trace?: boolean;
 }) {
-  return (
+  const line = (
     <path
       className={dash ? undefined : "mark-draw"}
       pathLength={dash ? undefined : 1}
@@ -44,6 +47,13 @@ function Line({
       strokeOpacity={opacity}
       strokeDasharray={dash ? "2 4" : undefined}
     />
+  );
+  if (!trace) return line;
+  return (
+    <>
+      {line}
+      <path className="mark-trace" pathLength={1} d={d} />
+    </>
   );
 }
 
@@ -56,7 +66,7 @@ function Payoff() {
     <>
       <Line d={`M${strike} 125V40`} color="#3a3a3a" dash />
       <Line d={`M40 110H${strike}L290 30`} color={SECONDARY} />
-      <Line d={sample(value, 40, 290)} />
+      <Line d={sample(value, 40, 290)} trace />
     </>
   );
 }
@@ -68,7 +78,7 @@ function Smile() {
   return (
     <>
       <Line d={sample(long, 50, 290)} color={SECONDARY} opacity={0.6} />
-      <Line d={sample(short, 50, 290)} />
+      <Line d={sample(short, 50, 290)} trace />
       <g className="mark-fade">
         {Array.from({ length: 12 }, (_, i) => {
           const x = 60 + i * 20;
@@ -91,7 +101,7 @@ function Frontier() {
   // Feasible portfolios under the efficient frontier, with the chosen allocation circled.
   return (
     <>
-      <Line d="M55 125 Q80 60 270 20" color="#d9d6cd" />
+      <Line d="M55 125 Q80 60 270 20" color="#d9d6cd" trace />
       <g className="mark-fade">
         {Array.from({ length: 60 }, (_, i) => (
           <circle
@@ -102,24 +112,30 @@ function Frontier() {
             fill={SECONDARY}
           />
         ))}
-        <circle cx="118" cy="57" r="5" stroke="#f3f3f3" />
+        <circle
+          className="mark-target"
+          cx="118"
+          cy="57"
+          r="5"
+          stroke="#f3f3f3"
+        />
       </g>
     </>
   );
 }
 
 function Curves() {
-  // A family of term structures, one highlighted.
+  // A family of term structures, one highlighted. On hover the family fans out, like a rate shock.
+  const curve = (i: number) =>
+    `M30 ${115 - i * 5} C 85 ${120 - i * 9}, 140 ${15 + i * 12}, 292 ${25 + i * 12}`;
   return (
     <>
-      {Array.from({ length: 7 }, (_, i) => (
-        <Line
-          key={i}
-          d={`M30 ${115 - i * 5} C 85 ${120 - i * 9}, 140 ${15 + i * 12}, 292 ${25 + i * 12}`}
-          color={i === 3 ? HIGHLIGHT : SECONDARY}
-          opacity={i === 3 ? 1 : 0.45}
-        />
-      ))}
+      <g className="mark-fan">
+        {[0, 1, 2, 4, 5, 6].map((i) => (
+          <Line key={i} d={curve(i)} color={SECONDARY} opacity={0.45} />
+        ))}
+      </g>
+      <Line d={curve(3)} trace />
     </>
   );
 }
@@ -142,9 +158,13 @@ function Signal() {
     <>
       <Line d="M30 75H300" color="#303030" dash />
       <g className="mark-fade">
-        {bars.map(({ x, s }) => (
+        {bars.map(({ x, s }, i) => (
           <rect
             key={x}
+            className={
+              s > 0 ? "mark-bar mark-bar-up" : "mark-bar mark-bar-down"
+            }
+            style={{ "--i": i } as React.CSSProperties}
             x={x}
             y={s > 0 ? 75 - s : 75}
             width={6}
@@ -153,7 +173,7 @@ function Signal() {
           />
         ))}
       </g>
-      <Line d={average} />
+      <Line d={average} trace />
     </>
   );
 }
@@ -178,9 +198,15 @@ function Regression() {
             />
           );
         })}
-        <circle cx="214" cy={fit(214) - 4} r="5" stroke="#f3f3f3" />
+        <circle
+          className="mark-target"
+          cx="214"
+          cy={fit(214) - 4}
+          r="5"
+          stroke="#f3f3f3"
+        />
       </g>
-      <Line d={`M40 ${fit(40)}L290 ${fit(290)}`} color="#d9d6cd" />
+      <Line d={`M40 ${fit(40)}L290 ${fit(290)}`} color="#d9d6cd" trace />
     </>
   );
 }
@@ -215,6 +241,12 @@ function Pipeline() {
           )}
         </g>
       ))}
+      {/* An order travelling through intake, production and delivery. */}
+      <path
+        className="mark-trace"
+        pathLength={1}
+        d="M95 65h20v20h20H185h20v-20h20"
+      />
     </>
   );
 }

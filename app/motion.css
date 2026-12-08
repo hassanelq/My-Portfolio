@@ -260,6 +260,146 @@
   }
 }
 
+/* ---------- Project diagrams: hover ---------- */
+.mark-trace {
+  stroke: #f3f3f3;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.08 1.08;
+  stroke-dashoffset: 0.08;
+  opacity: 0;
+}
+:is(.featured-project, .project-entry):is(:hover, :focus-visible) .mark-trace {
+  animation: trace 1.8s var(--ease-in-out) infinite;
+}
+.mark-target {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:is(.featured-project, .project-entry):is(:hover, :focus-visible) .mark-target {
+  animation: target-pulse 1.8s var(--ease-out) infinite;
+}
+/* Yield curves fan out around their crossing point, like a rate shock. */
+.mark-fan {
+  transform-origin: 100px 86px;
+  transition: transform 0.7s var(--ease-out);
+}
+:is(.featured-project, .project-entry):is(:hover, :focus-visible) .mark-fan {
+  transform: scaleY(1.22);
+}
+/* Sentiment bars grow away from the neutral line, one after another. */
+.mark-bar {
+  transform-box: fill-box;
+  transition: transform 0.5s var(--ease-out);
+  transition-delay: calc(var(--i) * 22ms);
+}
+.mark-bar-up {
+  transform-origin: bottom;
+}
+.mark-bar-down {
+  transform-origin: top;
+}
+:is(.featured-project, .project-entry):is(:hover, :focus-visible) .mark-bar {
+  transform: scaleY(1.4);
+}
+
+/* ---------- Explore cards: live previews ---------- */
+.explore-grid .explore-top {
+  margin-bottom: 26px;
+}
+.explore-preview {
+  display: block;
+  width: 100%;
+  height: 90px;
+  margin-bottom: 30px;
+}
+/* Lab: four volatilities; the highlight steps through them. */
+.preview-vol {
+  stroke: #4a4640;
+  stroke-width: 1;
+  animation: vol-cycle 6s linear infinite;
+  animation-delay: calc(var(--i) * 1.5s - 6s);
+}
+/* Tools: twenty years of bars build up, hold, then start again. */
+.preview-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar-grow 7s var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 70ms);
+}
+/* Arcade: the random walk draws itself, holds, and redraws. */
+.preview-walk {
+  stroke: #d9d6cd;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  animation: walk 6s var(--ease-in-out) infinite;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  view-transition-name: site-header;
+  transition:
+    transform 0.45s var(--ease-out),
+    background-color 0.3s;
+}
+.site-header[data-scrolled="true"] {
+  background-color: rgba(16, 16, 16, 0.8);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.site-header[data-hidden="true"] {
+  transform: translateY(-100%);
+}
+html[data-header="shown"] .tools-sidebar {
+  top: 124px;
+}
+.tools-sidebar {
+  transition: top 0.45s var(--ease-out);
+}
+/* The active-link dot is now an element, so it can slide between links. */
+.desktop-nav a[aria-current="page"]::after {
+  content: none;
+}
+.nav-dot {
+  position: absolute;
+  bottom: -11px;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: 100%;
+  background: #e4e4e4;
+}
+
+/* ---------- Page transitions ---------- */
+/* Keep clicks working during a transition (the overlay would swallow them). */
+::view-transition {
+  pointer-events: none;
+}
+/* The header stays put while the page underneath changes. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.page-exit) {
+  /* Out quickly and completely, so old and new pages never double-expose. */
+  animation: page-out 0.14s ease-out both;
+}
+::view-transition-new(.page-enter) {
+  animation: page-in 0.5s var(--ease-out) 0.14s both;
+}
+::view-transition-group(.nav-dot) {
+  z-index: 101;
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out);
+}
+
 /* ---------- Keyframes ---------- */
 @keyframes fade-in {
   from {
@@ -344,6 +484,82 @@
     transform: scale(3.4);
   }
 }
+@keyframes trace {
+  0% {
+    stroke-dashoffset: 0.08;
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  81%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes target-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.5);
+  }
+}
+@keyframes vol-cycle {
+  0%,
+  22% {
+    stroke: #e4e1d9;
+  }
+  30%,
+  100% {
+    stroke: #4a4640;
+  }
+}
+@keyframes bar-grow {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  35%,
+  88% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+@keyframes walk {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  65%,
+  90% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
 @keyframes bob {
   0%,
   60%,
@@ -390,8 +606,25 @@
   .project-mark .mark-fade {
     animation: none !important;
   }
-  .status-dot::after {
+  .status-dot::after,
+  .mark-trace {
     display: none;
+  }
+  .preview-vol,
+  .preview-bar,
+  .preview-walk,
+  .mark-target {
+    animation: none !important;
+  }
+  /* With motion off, one volatility stays highlighted as a static reference. */
+  .preview-vol-reference {
+    stroke: #e4e1d9;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
   .map-dots-lit,
   .map-pulse {

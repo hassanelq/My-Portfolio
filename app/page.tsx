@@ -24,6 +24,10 @@ import { projects } from "@/content/projects";
 import { DotMap } from "@/components/home/dot-map";
 import { DecodeText } from "@/components/home/decode-text";
 import { LiveSparkline } from "@/components/home/live-sparkline";
+import {
+  ExplorePreview,
+  type ExplorePreviewKind,
+} from "@/components/home/explore-preview";
 import { SectionHeading } from "@/components/ui/page-heading";
 import { CVSwitcher } from "@/components/ui/cv-switcher";
 import { ProjectMark } from "@/components/projects/project-mark";
@@ -277,6 +281,7 @@ export default function Home() {
               text: "Move a slider. Explore a model. See the math in motion.",
               href: "/lab",
               meta: "7 INTERACTIVE INSTRUMENTS",
+              preview: "lab" as ExplorePreviewKind,
             },
             {
               n: "02",
@@ -284,6 +289,7 @@ export default function Home() {
               text: "Explore how time and consistent investing add up.",
               href: "/tools",
               meta: "THE COMPOUNDING EFFECT",
+              preview: "tools" as ExplorePreviewKind,
             },
             {
               n: "03",
@@ -291,6 +297,7 @@ export default function Home() {
               text: "Test your intuition against the laws of probability.",
               href: "/arcade",
               meta: "3 GAMES / ZERO HOUSE EDGE",
+              preview: "arcade" as ExplorePreviewKind,
             },
           ].map((item) => (
             <Link href={item.href} key={item.href}>
@@ -298,6 +305,7 @@ export default function Home() {
                 {item.n}
                 <ArrowUpRight size={20} />
               </div>
+              <ExplorePreview kind={item.preview} />
               <h3>{item.title}</h3>
               <p>{item.text}</p>
               <span className="mono">{item.meta}</span>
